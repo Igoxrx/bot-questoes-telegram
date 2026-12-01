@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+  html, body { margin: 0; background: #000000; }
+  #folha {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 380px;
+    max-width: 760px;
+    padding: 16px 20px;
+    font: 19px/1.45 "Segoe UI", Arial, sans-serif;
+    background: #000000;
+    color: #f2f2f2;
+  }
+  .linha { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .espaco { height: 8px; }
+  .titulo { font-weight: 600; margin-top: 6px; }
+  .final {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 2px solid #f2f2f2;
+    font-weight: 600;
+  }
+  .katex { font-size: 1.08em; }
+</style>
+</head>
+<body>
+<div id="folha"></div>
+<script>
+  // Recebe a resposta em texto (fórmulas em LaTeX entre $...$) e desenha na página.
+  async function desenhar(texto) {
+    const folha = document.getElementById("folha");
+    folha.textContent = "";
+    for (const linha of texto.split("\n")) {
+      const div = document.createElement("div");
+      if (!linha.trim()) {
+        div.className = "espaco";
+      } else {
+        div.className = "linha";
+        if (/^Resposta final/i.test(linha.trim())) div.classList.add("final");
+        if (/^Questão \d+/i.test(linha.trim())) div.classList.add("titulo");
+        div.textContent = linha;
+      }
+      folha.appendChild(div);
+    }
+    renderMathInElement(folha, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      throwOnError: false,
+    });
+    await document.fonts.ready;
+    return folha.querySelectorAll(".katex-error").length;
+  }
+</script>
+</body>
+</html>

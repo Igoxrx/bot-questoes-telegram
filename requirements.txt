@@ -1,0 +1,6 @@
+python-telegram-bot>=21,<23
+python-dotenv>=1.0
+pypdf>=4.0
+Pillow
+
+playwright

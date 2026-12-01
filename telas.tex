@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage[paperwidth=2.56in,paperheight=4.02in,margin=0.06in]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}\usepackage{sansmath}
+\renewcommand\familydefault{\sfdefault}
+\pagecolor{black}\color{white}
+\pagestyle{empty}\setlength\parindent{0pt}\setlength\parskip{1.5pt}
+\definecolor{ac}{RGB}{255,200,60}\definecolor{ok}{RGB}{120,230,140}
+\newcommand\Q[1]{\newpage{\color{ac}\bfseries #1}\par}
+\newcommand\R[1]{\par{\color{ok}\bfseries #1}\par}
+\newcommand\sm[1]{\begin{pmatrix}#1\end{pmatrix}}
+\raggedright
+\begin{document}
+\fontsize{12.5}{14.6}\selectfont\sansmath\boldmath\bfseries
+\Q{Tarefas de hoje}
+$\square$ Revisar PR do blog (Wagtail)\\
+$\square$ Ajustar template HTMX da busca\\
+$\square$ Reunião 14h com o time\\
+$\square$ Testar render.py no PC
+\R{4 pendentes}
+
+\Q{Lembretes}
+09:00 Daily\\
+14:00 Reunião\\
+18:30 Natação
+\R{Próximo: Daily}
+\end{document}

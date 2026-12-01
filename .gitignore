@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+node_modules/
+ultimas.json
+fila.json
+*.log
+fontes_texto/
+CONTEXTO.md
+.claude/
